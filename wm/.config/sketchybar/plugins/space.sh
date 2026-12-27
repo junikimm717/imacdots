@@ -1,25 +1,46 @@
-#!/bin/sh
+#!/bin/bash
 
-# The $SELECTED variable is available for space components and indicates if
-# the space invoking this script (with name: $NAME) is currently selected:
-# https://felixkratz.github.io/SketchyBar/config/components#space----associate-mission-control-spaces-with-an-item
+# Colors every workspace item in one pass, in three states:
+#   focused  - red border and icon
+#   occupied - filled box, bright icon
+#   empty    - no box, dim icon
+# Triggered by aerospace_workspace_change (which passes FOCUSED_WORKSPACE) and
+# aerospace_focus_change (windows opened, closed or moved).
 
-COLOR="0xffcdd6f4"
-BORDER_WIDTH=2
-BORDER_COLOR=0xff282828
+# One workspace switch fires three events. Draw the workspace change right
+# away; let the others settle, so that only the last of a burst does the work.
+case "$SENDER" in
+  aerospace_focus_change|front_app_switched)
+    TOKEN="${TMPDIR:-/tmp}/sketchybar_space_token"
+    echo $$ > "$TOKEN"
+    sleep 0.05
+    read -r LAST < "$TOKEN"
+    [ "$LAST" = "$$" ] || exit 0
+    ;;
+esac
 
-if [ "$1" = "$FOCUSED_WORKSPACE" ]; then
-  SELECTED="true"
-  COLOR="0xfffabd2f"
-  BORDER_COLOR="0xfffabd2f"
-  BORDER_WIDTH=2
-else
-  SELECTED="false"
-fi
+FOCUSED=$FOCUSED_WORKSPACE
+OCCUPIED=" "
+while IFS='|' read -r sid focused; do
+  OCCUPIED+="$sid "
+  [ -z "$FOCUSED_WORKSPACE" ] && [ "$focused" = true ] && FOCUSED=$sid
+done < <(aerospace list-workspaces --monitor all --empty no \
+           --format '%{workspace}|%{workspace-is-focused}')
 
-sketchybar --set $NAME icon.highlight=$SELECTED \
-                        label.highlight=$SELECTED \
-                        icon.highlight_color=$COLOR\
-                        background.border_color=$BORDER_COLOR\
-                        background.border_width=$BORDER_WIDTH\
-                        background.color=0xff383838
+# The focused workspace has no windows, so it was not in the list above.
+[ -z "$FOCUSED" ] && FOCUSED=$(aerospace list-workspaces --focused)
+
+args=()
+for sid in 1 2 3 4 5 6 7 8 9; do
+  if [ "$sid" = "$FOCUSED" ]; then
+    args+=(--set space.$sid background.drawing=on icon.color=0xffe5323e
+      background.color=0xff1a1010 background.border_color=0xffe5323e background.border_width=2)
+  elif [[ "$OCCUPIED" == *" $sid "* ]]; then
+    args+=(--set space.$sid background.drawing=on icon.color=0xffe9dcd6
+      background.color=0xff1a1010 background.border_color=0xff4a2626 background.border_width=2)
+  else
+    args+=(--set space.$sid background.drawing=off icon.color=0xff5c3a37)
+  fi
+done
+
+sketchybar "${args[@]}"

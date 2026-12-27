@@ -6,6 +6,14 @@
 
 PLUGIN_DIR="$HOME/.config/sketchybar/plugins"
 
+# Compiled versions of the polling scripts, built on first load. Without a
+# compiler, fall back to the shell versions in plugins/.
+if BARSTAT="$("$HOME/.config/sketchybar/helper/build.sh")"; then
+  CPU_SCRIPT="$BARSTAT cpu" WIFI_SCRIPT="$BARSTAT wifi" CLOCK_SCRIPT="$BARSTAT clock"
+else
+  CPU_SCRIPT="$PLUGIN_DIR/cpu.sh" WIFI_SCRIPT="$PLUGIN_DIR/wifi.sh" CLOCK_SCRIPT="$PLUGIN_DIR/clock.sh"
+fi
+
 ##### Bar Appearance #####
 # Configuring the general appearance of the bar, these are only some of the
 # options available. For all options see:
@@ -14,6 +22,7 @@ PLUGIN_DIR="$HOME/.config/sketchybar/plugins"
 # https://felixkratz.github.io/SketchyBar/config/tricks#color-picker
 
 sketchybar --add event aerospace_workspace_change
+sketchybar --add event aerospace_focus_change
 
 sketchybar --bar height=40        \
                  blur_radius=30   \
@@ -21,7 +30,7 @@ sketchybar --bar height=40        \
                  sticky=off       \
                  padding_left=10  \
                  padding_right=10 \
-                 color=0xff282828 \
+                 color=0xe60b0707 \
                  y_offset=5      \
                  margin=10        \
                  corner_radius=10 \
@@ -32,9 +41,9 @@ sketchybar --bar height=40        \
 # https://felixkratz.github.io/SketchyBar/config/items
 
 sketchybar --default icon.font="JetBrainsMonoNL Nerd Font Mono:Bold:23.0"  \
-                     icon.color=0xffcdd6f4                 \
+                     icon.color=0xffe9dcd6                 \
                      label.font="JetBrainsMonoNL Nerd Font Mono:Semibold:20.0" \
-                     label.color=0xffcdd6f4                \
+                     label.color=0xffe9dcd6                \
                      padding_left=2                        \
                      padding_right=2                       \
                      label.padding_left=4                  \
@@ -52,9 +61,9 @@ sketchybar --default icon.font="JetBrainsMonoNL Nerd Font Mono:Bold:23.0"  \
 sketchybar --add item space_separator left                         \
            --set space_separator icon=󰍹                            \
                                  label.drawing=off\
-                                 background.color=0xfffabd2f\
+                                 background.color=0xff9e1b24\
                                  background.border_width=0\
-                                 icon.color=0xff282828\
+                                 icon.color=0xffe9dcd6\
 
 SPACE_ICONS=("" "" "" "󰀑" "󰒋" "♪" "" "󰙯" "")
 
@@ -63,14 +72,18 @@ for i in "${!SPACE_ICONS[@]}"
 do
   sid=$(($i+1))
   sketchybar --add item space.$sid left\
-             --subscribe space.$sid aerospace_workspace_change\
              --set space.$sid\
              icon="${SPACE_ICONS[i]}"\
              background.drawing=on\
              label.drawing=off\
-             script="$PLUGIN_DIR/space.sh $sid"\
              click_script="aerospace workspace $sid"
 done
+
+# One hidden item colors all workspaces: focused / has windows / empty.
+sketchybar --add item spaces left\
+           --set spaces drawing=off script="$PLUGIN_DIR/space.sh"\
+           --subscribe spaces aerospace_workspace_change aerospace_focus_change\
+                              front_app_switched system_woke
 
 ##### Adding Left Items #####
 # We add some regular items to the left side of the bar
@@ -97,48 +110,49 @@ sketchybar --add event wmmode
 
 sketchybar --add item clock right                              \
            --set clock   update_freq=10                        \
-                         script="$PLUGIN_DIR/clock.sh"         \
+                         script="$CLOCK_SCRIPT"         \
                          label.padding_left=10\
                          label.padding_right=10\
-                         background.color=0xff383838\
+                         background.color=0xff1a1010\
                          background.border_width=2\
-                         background.border_color=0xffd3869b
+                         background.border_color=0xffe5323e
 
 sketchybar --add item clock_label right                         \
-           --set clock_label icon=                            \
+           --set clock_label icon=󰃭                            \
                                  label.drawing=off\
-                                 background.color=0xffd3869b\
+                                 background.color=0xffe5323e\
                                  background.border_width=0\
-                                 icon.color=0xff282828
+                                 icon.color=0xff0b0707
 
 sketchybar  --add item wifi right                               \
-           --set wifi    script="$PLUGIN_DIR/wifi.sh"          \
+           --set wifi    script="$WIFI_SCRIPT"          \
+                         update_freq=10\
                          icon.drawing=off\
                          label.padding_left=10\
                          label.padding_right=10\
-                         background.color=0xff383838\
+                         background.color=0xff1a1010\
                          background.border_width=2\
-                         background.border_color=0xff8ec07c\
+                         background.border_color=0xfff0773a\
            --subscribe wifi wifi_change
 
 sketchybar --add item wifi_label right                         \
            --set wifi_label icon=󰖩                            \
                                  label.drawing=off\
-                                 background.color=0xff8ec07c\
+                                 background.color=0xfff0773a\
                                  background.border_width=0\
-                                 icon.color=0xff282828
+                                 icon.color=0xff0b0707
 
 sketchybar --add item volume right                             \
            --set volume  script="$PLUGIN_DIR/volume.sh"        \
                                  icon.drawing=off\
-                                 background.color=0xff458588\
+                                 background.color=0xffe8b75a\
                                  background.border_width=0\
-                                 icon.color=0xff282828\
+                                 icon.color=0xff0b0707\
                                   label.padding_left=10\
                                   label.padding_right=10\
-                                  background.color=0xff383838\
+                                  background.color=0xff1a1010\
                                   background.border_width=2\
-                                  background.border_color=0xff458588\
+                                  background.border_color=0xffe8b75a\
            --subscribe volume volume_change                    \
 
 sketchybar --add item volume_icon right                             \
@@ -146,9 +160,40 @@ sketchybar --add item volume_icon right                             \
                          label.drawing=off\
                          label.padding_left=10\
                          label.padding_right=10\
-                         background.color=0xff458588\
-                         icon.color=0xff282828\
+                         background.color=0xffe8b75a\
+                         icon.color=0xff0b0707\
            --subscribe volume_icon volume_change                    \
+
+sketchybar --add item cpu right                                \
+           --set cpu     script="$CPU_SCRIPT"           \
+                         update_freq=10\
+                         icon.drawing=off\
+                         label.padding_left=6\
+                         label.padding_right=10\
+                         label.width=128\
+                         label.align=right\
+           --add graph cpu_graph right 48                      \
+           --set cpu_graph graph.color=0xffe5323e\
+                         graph.fill_color=0x55e5323e\
+                         graph.line_width=1.5\
+                         icon.drawing=off\
+                         label.drawing=off\
+                         padding_left=8\
+                         background.color=0x00000000\
+                         background.height=20\
+           --add bracket cpu_box cpu_graph cpu                 \
+           --set cpu_box background.color=0xff1a1010\
+                         background.border_width=2\
+                         background.border_color=0xff9e1b24\
+                         background.corner_radius=5\
+                         background.height=30
+
+sketchybar --add item cpu_label right                          \
+           --set cpu_label icon=󰻠                              \
+                         label.drawing=off\
+                         background.color=0xff9e1b24\
+                         background.border_width=0\
+                         icon.color=0xffe9dcd6
 
 
 # command out until aerospace actually supports this event.
@@ -157,18 +202,18 @@ sketchybar --add item volume_icon right                             \
 #                          icon.drawing=off\
 #                          label.padding_left=10\
 #                          label.padding_right=10\
-#                          background.color=0xff383838\
+#                          background.color=0xff1a1010\
 #                          background.border_width=2\
-#                          background.border_color=0xfffb4934\
+#                          background.border_color=0xff9e1b24\
 #            --subscribe wm space_change\
 #            --subscribe wm wmmode\
 # 
 # sketchybar --add item wm_icon right                         \
 #            --set wm_icon icon=󱂬                            \
 #                                  label.drawing=off\
-#                                  background.color=0xfffb4934\
+#                                  background.color=0xff9e1b24\
 #                                  background.border_width=0\
-#                                  icon.color=0xff282828
+#                                  icon.color=0xff0b0707
 
 ##### Finalizing Setup #####
 # The below command is only needed at the end of the initial configuration to

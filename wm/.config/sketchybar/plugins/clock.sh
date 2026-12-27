@@ -5,4 +5,4 @@
 # https://felixkratz.github.io/SketchyBar/config/events#events-and-scripting
 
 #sketchybar --set $NAME label="$(date '+%a %d. %b') $(date '+%H:%M')"
-sketchybar --set $NAME icon="$(date '+%a %d. %b')" label="$(date '+%H:%M')"
+sketchybar --set $NAME icon="$(date '+%a %-d')" label="$(date '+%H:%M')"
