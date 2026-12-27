@@ -1,0 +1,15 @@
+{
+  "name": "Bloodmoon",
+  "base": "dark",
+  "overrides": {
+    "claude": "#e5323e",
+    "text": "#e9dcd6",
+    "promptBorder": "#9e1b24",
+    "planMode": "#6fb3a8",
+    "error": "#ff5c66",
+    "warning": "#e8b75a",
+    "success": "#9ab06b",
+    "diffAdded": "#2a3320",
+    "diffRemoved": "#4a1418"
+  }
+}

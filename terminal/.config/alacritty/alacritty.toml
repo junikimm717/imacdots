@@ -115,7 +115,8 @@ history = 5000
 [window]
 decorations = "none"
 dynamic_padding = false
-opacity = 0.9
+opacity = 0.8
+blur = true
 title = "Alacritty"
 
 [window.class]
@@ -128,5 +129,5 @@ y = 15
 
 [general]
 import = [
-    "~/.config/alacritty/gruvbox.toml"
+    "~/.config/alacritty/bloodmoon.toml"
 ]

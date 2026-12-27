@@ -1,0 +1,59 @@
+# Colors (Bloodmoon: red/black)
+
+[colors.primary]
+background = '#120b0b'
+foreground = '#e9dcd6'
+dim_foreground = '#b8a29c'
+bright_foreground = '#ffffff'
+
+[colors.cursor]
+text   = '#120b0b'
+cursor = '#e5323e'
+
+[colors.vi_mode_cursor]
+text   = '#120b0b'
+cursor = '#ff5c66'
+
+[colors.selection]
+text       = 'CellForeground'
+background = '#4a2626'
+
+[colors.search.matches]
+foreground = '#e9dcd6'
+background = '#6b0f16'
+
+[colors.search.focused_match]
+foreground = '#120b0b'
+background = '#e5323e'
+
+[colors.footer_bar]
+foreground = '#e9dcd6'
+background = '#6b0f16'
+
+[colors.hints.start]
+foreground = '#120b0b'
+background = '#e8b75a'
+
+[colors.hints.end]
+foreground = '#120b0b'
+background = '#f0773a'
+
+[colors.normal]
+black   = '#241515'
+red     = '#e5323e'
+green   = '#9ab06b'
+yellow  = '#e8b75a'
+blue    = '#7a9cc6'
+magenta = '#d16a9c'
+cyan    = '#6fb3a8'
+white   = '#b8a29c'
+
+[colors.bright]
+black   = '#5c3a37'
+red     = '#ff5c66'
+green   = '#b5c98a'
+yellow  = '#f5cd7a'
+blue    = '#9db8dc'
+magenta = '#e68ab5'
+cyan    = '#8fcfc4'
+white   = '#e9dcd6'

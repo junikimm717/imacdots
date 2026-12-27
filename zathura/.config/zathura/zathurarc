@@ -1,4 +1,4 @@
-include gruvbox-dark
+include bloodmoon
 # Open document in fit-width mode by default
 set adjust-open "best-fit"
 set selection-clipboard clipboard

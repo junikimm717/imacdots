@@ -4,6 +4,7 @@ export PATH="\
 ${ASDF_DATA_DIR:-$HOME/.asdf}/shims\
 :/opt/homebrew/bin\
 :$HOME/.local/bin\
+:$HOME/Library/Application Support/texbld/bin\
 :$HOME/go/bin\
 :$PATH"
 setopt autocd
@@ -17,7 +18,7 @@ zvm_after_init() {
 
 # worksapces variable for tmuxs to read in
 export WORKSPACES="\
-$HOME/mit/s2:\
+$HOME/mit/s5:\
 $HOME/Documents/proj:\
 $HOME/Documents/work:\
 $HOME/.config/nvim:\

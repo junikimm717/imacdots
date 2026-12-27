@@ -1,0 +1,41 @@
+set notification-error-bg       "#0b0707" # bg0
+set notification-error-fg       "#ff5c66" # red_bright
+set notification-warning-bg     "#0b0707" # bg0
+set notification-warning-fg     "#e8b75a" # yellow
+set notification-bg             "#0b0707" # bg0
+set notification-fg             "#9ab06b" # green
+
+set completion-bg               "#241515" # bg2
+set completion-fg               "#e9dcd6" # fg
+set completion-group-bg         "#1a1010" # bg1
+set completion-group-fg         "#7d5f5b" # comment
+set completion-highlight-bg     "#e5323e" # red
+set completion-highlight-fg     "#0b0707" # bg0
+
+# Define the color in index mode
+set index-bg                    "#120b0b" # bg
+set index-fg                    "#e9dcd6" # fg
+set index-active-bg             "#331c1c" # bg3
+set index-active-fg             "#ff5c66" # red_bright
+
+set inputbar-bg                 "#0b0707" # bg0
+set inputbar-fg                 "#e9dcd6" # fg
+
+set statusbar-bg                "#0b0707" # bg0
+set statusbar-fg                "#b8a29c" # fg_dim
+
+set highlight-color             "#e8b75a" # yellow
+set highlight-fg                "#0b0707" # bg0
+set highlight-active-color      "#e5323e" # red
+
+set default-bg                  "#120b0b" # bg
+set default-fg                  "#e9dcd6" # fg
+set render-loading              true
+set render-loading-bg           "#120b0b" # bg
+set render-loading-fg           "#7d5f5b" # comment
+
+# Recolor book content's color
+set recolor-lightcolor          "#120b0b" # bg
+set recolor-darkcolor           "#e9dcd6" # fg
+set recolor                     "false"
+set recolor-keephue             true      # keep original color
